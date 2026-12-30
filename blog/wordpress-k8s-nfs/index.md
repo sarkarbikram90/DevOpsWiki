@@ -361,7 +361,7 @@ metadata:
   name: mysql-pass
 #  namespace: cep-project1
 stringData:
-  password: "c9%+gjMpLsN23-PGbx%RX%_J"
+  password: "<CHANGE_ME_STRONG_MYSQL_PASSWORD>"
 ```
 
 Now let's create this resource from the dashboard. Note that we have commented out the namespace as in the dashboard, we will select the namespace from the dropdown and create resource there.
