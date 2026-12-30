@@ -45,7 +45,7 @@ To verify if Jenkins was installed correctly, we will check if the Jenkins servi
 ```bash
 sudo systemctl status jenkins.service
 ```
-![Jenkins Running](images/jenkins-verify-install.png)
+Look for **active (running)**. Keep the full output private because it can include the initial administrator password.
 
 Press **Q** to regain control.
 
@@ -67,7 +67,7 @@ Jenkins generated a default password when we installed it. To locate this passwo
 ```bash
 sudo cat /var/lib/jenkins/secrets/initialAdminPassword
 ```
-![Jenkins Default Password](images/jenkins-initial-password.png)
+Keep the setup password private. Never include the command output in a screenshot or build log.
 
 Copy this password and paste it into the box on the welcome page.
 
@@ -77,7 +77,7 @@ On the next page, select 'Install Suggested plugins'
 
 Once the installation has completed, click on Continue.
 
-On the Create Admin User page, click 'Skip and Continue as Admin'. You can alternatively create a separate Admin user, but be sure to add it to Docker group.
+Create a named administrator with a unique password. Store it in a password manager and limit Docker access to isolated build agents.
 
 Click on 'Save and Continue'
 
@@ -320,9 +320,9 @@ Keep 'Kind' as 'Username and Password'
 
 In 'username' type your Docker Hub username.
 
-In 'password' type your Docker Hub password.
+Use a Docker Hub access token scoped to the permissions required by the build.
 
-> Note: If you have enabled 2FA in your Docker Hub account, you need to create an access token and use it as a password here.
+> Keep the token in the Jenkins credentials store and rotate it if exposed.
 
 In 'ID', type 'dockerHub'
 
